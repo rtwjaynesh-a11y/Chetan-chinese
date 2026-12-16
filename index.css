@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-ink font-body text-paper antialiased;
+}
+
+/* One gentle entrance for the hero seal. Disabled for people who prefer less motion. */
+@keyframes seal-in {
+  from { opacity: 0; transform: scale(0.9) rotate(-6deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+.seal-in { animation: seal-in 0.9s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-in { animation: none; }
+}
